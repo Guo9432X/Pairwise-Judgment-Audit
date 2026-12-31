@@ -1,0 +1,13 @@
+corpus,judge,overall,close,far,ranking
+CLEAR,GPT-5.4-nano,.78,.72,.90,+0.691
+CLEAR,GPT-5.4-mini,.80,.66,.96,+0.825
+CLEAR,Ministral-3-3B,.79,.70,.92,+0.755
+CLEAR,Ministral-3-14B,.84,.73,.97,+0.788
+CLEAR,Gemma-3-4B,.22,.09,.46,+0.676
+CLEAR,Gemma-3-12B,.76,.57,.96,+0.830
+ASAP,GPT-5.4-nano,.79,.74,.85,+0.677
+ASAP,GPT-5.4-mini,.73,.62,.84,+0.674
+ASAP,Ministral-3-3B,.78,.65,.94,+0.726
+ASAP,Ministral-3-14B,.83,.77,.94,+0.690
+ASAP,Gemma-3-4B,.34,.19,.53,+0.668
+ASAP,Gemma-3-12B,.84,.78,.95,+0.735
