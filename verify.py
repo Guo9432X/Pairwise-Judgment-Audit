@@ -111,3 +111,46 @@ for r, target in zip(
 print(
     "Default simulations, paired differences, matched control and printed-table checks passed."
 )
+
+
+# Table 4 uses the three single-factor alternatives from the upstream CLI.
+variants = {
+    "oraclehuman": (
+        "human",
+        "deterministic",
+        [0.891308423, 0.875776427, 0.854757594, 0.820265402, 0.778247761, 0.706816253],
+    ),
+    "uniform": (
+        "population",
+        "uniform",
+        [0.825616508, 0.804963077, 0.773986140, 0.735608835, 0.668944274, 0.580281722],
+    ),
+    "agr80": (
+        "disagree",
+        0.2,
+        [0.911735288, 0.910607410, 0.904063384, 0.900048324, 0.890551594, 0.883622831],
+    ),
+}
+results = root / "simulation" / "results"
+default = json.loads((results / "sim_humancalib_settings.json").read_text())["config"]
+for tag, (key, value, targets) in variants.items():
+    data = json.loads((results / f"sim_humancalib_settings_{tag}.json").read_text())
+    assert data["config"] == {**default, key: value}
+    for q, row, target in zip(default["shares"], data["rows"], targets, strict=True):
+        assert q == row["share"]
+        assert abs(row["rho"] - target) < 1e-8
+        assert abs(row["agr_human"] - (1 - data["config"]["disagree"])) < 1e-10
+
+ranks = read("case_ranks.csv")
+assert len(ranks) == 200 and len(read("case_pairs.csv")) == 8
+assert [
+    int(float(ranks[84][k]))
+    for k in ("original", "redrawn", "latent", "low_q", "high_q")
+] == [16, 59, 20, 59, 20]
+expected = {int(x["item_id"]) for x in ranks if float(x["latent"]) <= 20}
+lo, hi = [
+    {int(x["item_id"]) for x in ranks if float(x[k]) <= 20} & expected
+    for k in ("low_q", "high_q")
+]
+assert (len(lo), len(hi), len(lo - hi), len(hi - lo)) == (9, 10, 3, 4)
+print("All 18 additional simulation points and the top-20 example verified.")
